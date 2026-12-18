@@ -56,7 +56,8 @@ class ImeonConfigFlow(ConfigFlow, domain=DOMAIN):
         self, data: Mapping[str, Any]
     ) -> tuple[InverterInfo | None, dict[str, str]]:
         """Log in and read the serial number. Return (info, errors)."""
-        client = create_client(self.hass, data)
+        # No config entry here: detach the session ourselves.
+        client = create_client(self.hass, data, auto_cleanup=False)
         try:
             await client.login()
             info = await client.get_info()
@@ -70,7 +71,7 @@ class ImeonConfigFlow(ConfigFlow, domain=DOMAIN):
             LOGGER.exception("Unexpected error while validating the inverter")
             return None, {"base": "unknown"}
         finally:
-            await client.close()
+            client.session.detach()
         return info, {}
 
     async def async_step_user(

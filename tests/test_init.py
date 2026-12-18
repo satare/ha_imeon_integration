@@ -30,14 +30,16 @@ GRID = "sensor.imeon_grid_import_power"
 async def test_setup_and_unload(
     hass: HomeAssistant, setup_integration: MockConfigEntry
 ) -> None:
-    """Entry loads, unloads and closes its HTTP session."""
+    """Entry loads and unloads.
+
+    Session cleanup is done by Home Assistant (auto_cleanup) and cannot be
+    observed here: the test HTTP mock replaces the session factory.
+    """
     entry = setup_integration
     assert entry.state is ConfigEntryState.LOADED
-    session = entry.runtime_data.client._session
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
     assert entry.state is ConfigEntryState.NOT_LOADED
-    assert session.closed
 
 
 @pytest.mark.parametrize(

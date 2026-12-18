@@ -135,8 +135,7 @@ async def test_login_ok(
     assert client.base_url == BASE
     await client.login()
     assert client.logged_in
-    await client.close()
-    await client.close()  # idempotent
+    assert client.session is not None
 
 
 @pytest.mark.parametrize(

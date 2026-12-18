@@ -260,10 +260,10 @@ class ImeonClient:
         """Return the base URL of the inverter web interface."""
         return self._base_url
 
-    async def close(self) -> None:
-        """Close the HTTP session (the client owns a dedicated session)."""
-        if not self._session.closed:
-            await self._session.close()
+    @property
+    def session(self) -> aiohttp.ClientSession:
+        """Return the HTTP session (owned by the caller, never closed here)."""
+        return self._session
 
     async def login(self) -> None:
         """Authenticate; raise :class:`ImeonAuthError` if refused."""

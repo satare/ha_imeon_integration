@@ -3,6 +3,13 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions
 [SemVer](https://semver.org/lang/fr/).
 
+## [0.1.2] - 2026-12-18
+
+### Corrigé
+- Ne ferme plus elle-même la session HTTP créée par Home Assistant (avertissement
+  « closes the Home Assistant aiohttp session ») : HA la détache au déchargement
+  de l'entrée ; le formulaire de configuration détache la sienne.
+
 ## [0.1.1] - 2026-12-18
 
 ### Sécurité

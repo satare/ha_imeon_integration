@@ -19,14 +19,20 @@ from .coordinator import ImeonConfigEntry, ImeonCoordinator
 PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 
-def create_client(hass: HomeAssistant, data: Mapping[str, Any]) -> ImeonClient:
+def create_client(
+    hass: HomeAssistant, data: Mapping[str, Any], *, auto_cleanup: bool = True
+) -> ImeonClient:
     """Create a client with its own session and cookie jar.
 
     The inverter is usually reached by IP address, hence ``unsafe=True``
     (aiohttp otherwise refuses cookies set by an IP host).
+
+    Home Assistant owns the session: created during entry setup, it is
+    detached automatically when the entry is unloaded. With
+    ``auto_cleanup=False`` the caller must call ``client.session.detach()``.
     """
     session = async_create_clientsession(
-        hass, cookie_jar=aiohttp.CookieJar(unsafe=True)
+        hass, auto_cleanup=auto_cleanup, cookie_jar=aiohttp.CookieJar(unsafe=True)
     )
     return ImeonClient(
         session, data[CONF_HOST], data[CONF_USERNAME], data[CONF_PASSWORD]
@@ -36,9 +42,6 @@ def create_client(hass: HomeAssistant, data: Mapping[str, Any]) -> ImeonClient:
 async def async_setup_entry(hass: HomeAssistant, entry: ImeonConfigEntry) -> bool:
     """Set up an inverter from a config entry."""
     client = create_client(hass, entry.data)
-    # Close the dedicated HTTP session when the entry is unloaded or fails.
-    entry.async_on_unload(client.close)
-
     try:
         await client.login()
         info = await client.get_info()
