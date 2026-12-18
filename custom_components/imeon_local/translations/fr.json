@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Onduleur Imeon",
+        "description": "Accès en lecture seule à l'interface web locale de l'onduleur.",
+        "data": {
+          "host": "Hôte",
+          "username": "Identifiant",
+          "password": "Mot de passe"
+        },
+        "data_description": {
+          "host": "Adresse IP ou nom d'hôte de l'onduleur, par ex. 192.168.1.50",
+          "username": "Identifiant de l'interface web de l'onduleur (une adresse e-mail)",
+          "password": "Mot de passe de l'interface web de l'onduleur"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouvelle authentification",
+        "description": "L'onduleur {host} a refusé les identifiants. Saisis les nouveaux.",
+        "data": {
+          "username": "Identifiant",
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Onduleur injoignable",
+      "invalid_auth": "Identifiants invalides",
+      "invalid_response": "Réponse inattendue de l'onduleur (numéro de série absent ?)",
+      "unknown": "Erreur inattendue"
+    },
+    "abort": {
+      "already_configured": "Cet onduleur est déjà configuré",
+      "reauth_successful": "Nouvelle authentification réussie",
+      "wrong_inverter": "Ces identifiants correspondent à un autre onduleur"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_charge_power": {
+        "name": "Puissance de charge batterie"
+      },
+      "battery_current": {
+        "name": "Courant batterie"
+      },
+      "battery_discharge_power": {
+        "name": "Puissance de décharge batterie"
+      },
+      "battery_max_cell_temperature": {
+        "name": "Température max des cellules"
+      },
+      "battery_min_cell_temperature": {
+        "name": "Température min des cellules"
+      },
+      "battery_power": {
+        "name": "Puissance batterie"
+      },
+      "battery_soc": {
+        "name": "Charge batterie"
+      },
+      "battery_status": {
+        "name": "Statut batterie",
+        "state": {
+          "charging": "En charge",
+          "discharging": "En décharge",
+          "idle": "Au repos"
+        }
+      },
+      "battery_temperature": {
+        "name": "Température batterie"
+      },
+      "battery_voltage": {
+        "name": "Tension batterie"
+      },
+      "grid_export_power": {
+        "name": "Puissance injectée sur le réseau"
+      },
+      "grid_import_power": {
+        "name": "Puissance importée du réseau"
+      },
+      "grid_power": {
+        "name": "Puissance réseau"
+      },
+      "grid_state": {
+        "name": "État réseau",
+        "state": {
+          "importing": "Import",
+          "exporting": "Injection",
+          "idle": "Au repos"
+        }
+      },
+      "house_power": {
+        "name": "Consommation maison"
+      },
+      "inverter_grid_power": {
+        "name": "Puissance port réseau onduleur"
+      },
+      "pv_power": {
+        "name": "Production solaire"
+      },
+      "retrofit_power": {
+        "name": "Puissance retrofit"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Onduleur injoignable : {error}"
+    },
+    "invalid_auth": {
+      "message": "L'onduleur a refusé les identifiants"
+    },
+    "update_failed": {
+      "message": "Échec de lecture de l'onduleur : {error}"
+    }
+  }
+}

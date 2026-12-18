@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Imeon inverter",
+        "description": "Read-only access to the local web interface of the inverter.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the inverter, e.g. 192.168.1.50",
+          "username": "Login of the inverter web interface (an email address)",
+          "password": "Password of the inverter web interface"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The inverter at {host} rejected the credentials. Enter the new ones.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the inverter",
+      "invalid_auth": "Invalid credentials",
+      "invalid_response": "The inverter answered with unexpected data (serial number missing?)",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This inverter is already configured",
+      "reauth_successful": "Re-authentication successful",
+      "wrong_inverter": "These credentials belong to another inverter"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_charge_power": {
+        "name": "Battery charge power"
+      },
+      "battery_current": {
+        "name": "Battery current"
+      },
+      "battery_discharge_power": {
+        "name": "Battery discharge power"
+      },
+      "battery_max_cell_temperature": {
+        "name": "Battery max cell temperature"
+      },
+      "battery_min_cell_temperature": {
+        "name": "Battery min cell temperature"
+      },
+      "battery_power": {
+        "name": "Battery power"
+      },
+      "battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "battery_status": {
+        "name": "Battery status",
+        "state": {
+          "charging": "Charging",
+          "discharging": "Discharging",
+          "idle": "Idle"
+        }
+      },
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "grid_export_power": {
+        "name": "Grid export power"
+      },
+      "grid_import_power": {
+        "name": "Grid import power"
+      },
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "grid_state": {
+        "name": "Grid state",
+        "state": {
+          "importing": "Importing",
+          "exporting": "Exporting",
+          "idle": "Idle"
+        }
+      },
+      "house_power": {
+        "name": "House consumption"
+      },
+      "inverter_grid_power": {
+        "name": "Inverter grid port power"
+      },
+      "pv_power": {
+        "name": "Solar power"
+      },
+      "retrofit_power": {
+        "name": "Retrofit power"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Cannot reach the inverter: {error}"
+    },
+    "invalid_auth": {
+      "message": "The inverter rejected the credentials"
+    },
+    "update_failed": {
+      "message": "Reading the inverter failed: {error}"
+    }
+  }
+}

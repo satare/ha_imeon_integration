@@ -1,0 +1,51 @@
+{
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "default": "mdi:solar-power"
+      },
+      "grid_power": {
+        "default": "mdi:transmission-tower"
+      },
+      "grid_import_power": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "grid_export_power": {
+        "default": "mdi:transmission-tower-export"
+      },
+      "grid_state": {
+        "default": "mdi:transmission-tower",
+        "state": {
+          "importing": "mdi:transmission-tower-import",
+          "exporting": "mdi:transmission-tower-export"
+        }
+      },
+      "house_power": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "battery_power": {
+        "default": "mdi:battery-charging"
+      },
+      "battery_charge_power": {
+        "default": "mdi:battery-arrow-up"
+      },
+      "battery_discharge_power": {
+        "default": "mdi:battery-arrow-down"
+      },
+      "battery_status": {
+        "default": "mdi:battery",
+        "state": {
+          "charging": "mdi:battery-charging",
+          "discharging": "mdi:battery-minus",
+          "idle": "mdi:battery"
+        }
+      },
+      "inverter_grid_power": {
+        "default": "mdi:power-socket-eu"
+      },
+      "retrofit_power": {
+        "default": "mdi:solar-panel"
+      }
+    }
+  }
+}

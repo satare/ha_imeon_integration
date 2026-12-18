@@ -1,0 +1,7 @@
+{
+  "state_pv": {"message": "3200W"},
+  "state_grid": {"message": "1800W"},
+  "state_meter": {"message": "-900W"},
+  "state_battery": {"message": "65%"},
+  "state_retrofit": {"message": "-"}
+}

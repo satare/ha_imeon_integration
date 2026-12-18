@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*:Zone.Identifier
+# Probe captures may contain installation details: review before committing.
+capture*.json
