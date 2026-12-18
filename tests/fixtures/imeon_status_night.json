@@ -1,7 +1,28 @@
 {
-  "state_pv": {"message": "0W"},
-  "state_grid": {"message": "-25W"},
-  "state_meter": {"message": "400W"},
-  "state_battery": {"message": "41%"},
-  "state_retrofit": {"message": "0W"}
+  "state_pv": {
+    "message": "0W"
+  },
+  "state_grid": {
+    "message": "-25W"
+  },
+  "state_meter": {
+    "message": "400W"
+  },
+  "state_battery": {
+    "message": "41%"
+  },
+  "state_retrofit": {
+    "message": "0W"
+  },
+  "state_ethernet": {
+    "badge": "",
+    "class": "  active",
+    "message": "192.168.1.50"
+  },
+  "state_wifi": {
+    "badge": "",
+    "class": "  inactive",
+    "message": "",
+    "ssid": "MyWifi"
+  }
 }

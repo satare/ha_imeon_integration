@@ -3,6 +3,13 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions
 [SemVer](https://semver.org/lang/fr/).
 
+## [0.1.1] - 2026-12-18
+
+### Sécurité
+- Diagnostics : l'adresse IP locale (`state_ethernet`), les informations Wi-Fi
+  et les numéros de série/références de la batterie et du BMS sont désormais
+  masqués. Ils apparaissaient en clair dans les réponses brutes.
+
 ## [0.1.0] - 2026-12-18
 
 Réécriture complète de l'intégration personnalisée précédente.

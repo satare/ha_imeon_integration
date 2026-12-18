@@ -24,6 +24,16 @@ TO_REDACT = {
     "serial_number",
     "mac",
     "ip",
+    # /imeon-status: network identity of the inverter
+    "state_ethernet",  # message = local IP address
+    "state_wifi",  # ssid
+    "state_hotspot",
+    "ssid",
+    # /data-lithium: battery and BMS serial / part numbers
+    "battery-sn",
+    "battery-pn",
+    "bms-sn",
+    "bms-pn",
 }
 
 

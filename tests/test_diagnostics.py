@@ -20,9 +20,11 @@ async def test_diagnostics(
     """Raw payloads are included; secrets and identifiers are not."""
     diag = await async_get_config_entry_diagnostics(hass, setup_integration)
     dumped = json.dumps(diag)
-    for secret in ("secret", "user@local", HOST, SERIAL):
+    for secret in ("secret", "user@local", HOST, SERIAL, "00000000000001", "MyWifi"):
         assert secret not in dumped
     assert diag["measured"]["meter_power"] == 400
     assert diag["computed"]["house_power"] == 484
     assert diag["raw"]["imeon-status"]["state_meter"] == {"message": "400W"}
+    assert diag["raw"]["imeon-status"]["state_ethernet"] == "**REDACTED**"
+    assert diag["raw"]["data-lithium"]["battery_model"] == "imeon4850"
     assert diag["last_update_success"] is True
